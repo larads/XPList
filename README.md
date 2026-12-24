@@ -1,56 +1,69 @@
-# Welcome to your Expo app 👋
+# XPList 🎮
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile moderno estilo **Letterboxd para jogos**, desenvolvido em **React Native (Expo)** com arquitetura **MVVM**, **TypeScript**, **TailwindCSS (NativeWind v4)**, **Zustand**, integração com a **API pública da Steam** (sem necessidade de API Key) e banco de dados local **offline-first** usando **SQLite + Drizzle ORM**.
 
-## Get started
+## Principais Funcionalidades
 
-1. Install dependencies
+- **Catálogo real da Steam em PT-BR (sem API Key)**:
+  - Feeds de destaques, Em Alta, Ofertas, Novos Lançamentos e filtro por categorias/gêneros (`Ação`, `RPG`, `Shooter`, `Aventura`, `Indie`, `Terror`, `Estratégia`).
+  - Busca ao vivo com debounce + cancelamento automático de requisições antigas e fallback no cache local SQLite quando offline.
+  - Página completa do jogo com descrição sanitizada, Metacritic, curtidas Steam, galeria de screenshots em tela cheia e **player nativo de trailers da Steam (`expo-video`)** com suporte a streams **HLS (`.m3u8`)** e **MP4**.
+- **Diário Gamer estilo Letterboxd**:
+  - Avaliação com precisão de **meia estrela (`0.5` a `5.0`)**.
+  - Status (`Jogando`, `Zerado`, `Quero Jogar`, `Pausado`, `Dropado`), plataforma, horas jogadas, favorito e review escrita.
+  - **Listas Personalizadas** com cores de destaque.
+- **Perfil & Vitrine Personalizável**:
+  - Escolha jogos para **colocar à mostra na Vitrine do seu Perfil** (até 6 destaques fixados).
+  - Defina a arte hero de qualquer jogo como **banner do seu perfil**.
+  - Foto de perfil da **galeria ou câmera** salva localmente em disco + Drizzle ORM, `@username`, bio, localização, pílulas coloridas e estatísticas automáticas (`Jogos`, `Zerados`, `Reviews`, média de notas e horas).
+  - Navegação em **Tab Bar flutuante estilo Liquid Glass (iOS 26)** com foto do perfil integrada na aba **Você**.
+- **Offline-First com Drizzle ORM + SQLite**:
+  - Todo catálogo visitado/buscado fica salvo em `games_cache` e todos os registros/listas/perfil funcionam 100% sem internet.
 
-   ```bash
-   npm install
-   ```
+## Arquitetura (MVVM + Clean Services)
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+XPList/
+├── drizzle/                    # Migrações SQL geradas via drizzle-kit
+└── src/
+    ├── app/                    # Views (Expo Router: onboarding, tabs, game/[id])
+    ├── components/             # Componentes UI reutilizáveis (NativeWind + Glassmorphism)
+    ├── viewmodels/             # ViewModels MVVM (estado de tela + comandos)
+    ├── stores/                 # Zustand Stores sincronizados com SQLite
+    ├── repositories/           # Camada Offline-First (Cache-First / SWR via Drizzle ORM)
+    ├── services/               # HttpClient, SteamApiService, SteamMapper, AvatarStorage, NetInfo
+    ├── database/               # Schema Drizzle, SQLite client, DatabaseProvider e Seed inicial
+    ├── models/                 # Entidades de domínio e DTOs Steam
+    ├── config/                 # Constantes, categorias, status e design tokens
+    └── utils/                  # Sanitizador HTML Steam, formatadores e helper cn()
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Como Rodar
 
-### Other setup steps
+```bash
+cd XPList
+npm install
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Scripts Úteis
 
-## Learn more
+- `npm run typecheck` — Verificação estrita TypeScript (`tsc --noEmit`)
+- `npm run test` — Executa testes unitários com Vitest
+- `npm run db:generate` — Gera novas migrações SQL do Drizzle ORM
+- `npm run ios` / `npm run android` — Abre no simulador iOS ou emulador Android
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Autora
 
-## Join the community
+Desenvolvido por **Mariana Lara**
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+<p>
+  <a href="https://www.instagram.com/lar4ds" target="_blank">
+    <img src="https://img.shields.io/badge/Instagram-E4405F?style=flat-square&logo=instagram&logoColor=white" height="28" alt="Instagram @lar4ds" />
+  </a>
+  <a href="https://github.com/larads" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" height="28" alt="GitHub @larads" />
+  </a>
+</p>

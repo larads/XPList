@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797909230057,
+      "tag": "0000_certain_sharon_ventura",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798047600000,
+      "tag": "0001_add_avatar_uri",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
 # dependencies
 node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
 
 # Expo
 .expo/
@@ -26,6 +27,10 @@ npm-debug.*
 yarn-debug.*
 yarn-error.*
 
+# IDE / editors / agents
+.vscode/
+.claude/
+
 # macOS
 .DS_Store
 *.pem
@@ -35,8 +40,6 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
-
-example
 
 # generated native folders
 /ios
